@@ -1,5 +1,0 @@
-# Verified Linux x64 dependencies for running ashen_core without the Windows Python 3.14 lock
-numpy>=1.26,<3
-moderngl==5.13.0
-glcontext==3.1.0
-Pillow>=10,<14
