@@ -29,6 +29,7 @@ def main() -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     src = str(CORE_DIR / "src")
     env["PYTHONPATH"] = f"{src}:{env['PYTHONPATH']}" if env.get("PYTHONPATH") else src
 

@@ -18,11 +18,11 @@ xvfb-run -a python3 contrib/linux/linux_smoke.py --output-dir /tmp/ashen-linux-s
 
 > **Python 3.14 users:** You can install the exact upstream pins from `Ashen Core/pyproject.toml` (`numpy==2.5.4`, `moderngl==5.13.0`, `glcontext==3.1.0`, `Pillow==13.0.0`) instead of the Python 3.12 pins in `contrib/linux/linux-requirements.txt`.
 
-Render a still or sequence directly:
+Render a still or sequence directly (with `PYTHONDONTWRITEBYTECODE=1` to keep `Ashen Core/` free of `__pycache__` files):
 
 ```bash
-PYTHONPATH="Ashen Core/src" python3 -m ashen_core render meridian --time 2.5 --output meridian.png
-PYTHONPATH="Ashen Core/src" python3 -m ashen_core sequence meridian --frames 120 --fps 24 --width 1280 --height 720 --output frames/
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="Ashen Core/src" python3 -m ashen_core render meridian --time 2.5 --output meridian.png
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="Ashen Core/src" python3 -m ashen_core sequence meridian --frames 120 --fps 24 --width 1280 --height 720 --output frames/
 ```
 
 ## Community-Tested Environments & Results
